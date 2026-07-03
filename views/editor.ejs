@@ -33,6 +33,31 @@
 
     <fieldset>
       <legend>2. Thông tin cô dâu &amp; chú rể</legend>
+      <% const nf = invitation ? (invitation.nameFont || 'default') : 'default'; %>
+      <label>Font chữ tên cô dâu &amp; chú rể
+        <select name="nameFont" id="nameFont">
+          <option value="default" <%= nf === 'default' ? 'selected' : '' %>>Theo mẫu (mặc định)</option>
+          <optgroup label="Chữ viết tay / thư pháp">
+            <option value="great-vibes" style="font-family:'Great Vibes',cursive" <%= nf === 'great-vibes' ? 'selected' : '' %>>Great Vibes</option>
+            <option value="dancing-script" style="font-family:'Dancing Script',cursive" <%= nf === 'dancing-script' ? 'selected' : '' %>>Dancing Script</option>
+            <option value="caveat" style="font-family:'Caveat',cursive" <%= nf === 'caveat' ? 'selected' : '' %>>Caveat</option>
+          </optgroup>
+          <optgroup label="Chữ serif thanh lịch">
+            <option value="playfair" style="font-family:'Playfair Display',serif" <%= nf === 'playfair' ? 'selected' : '' %>>Playfair Display</option>
+            <option value="cormorant" style="font-family:'Cormorant Garamond',serif" <%= nf === 'cormorant' ? 'selected' : '' %>>Cormorant Garamond</option>
+            <option value="marcellus" style="font-family:'Marcellus',serif" <%= nf === 'marcellus' ? 'selected' : '' %>>Marcellus</option>
+            <option value="cinzel" style="font-family:'Cinzel',serif" <%= nf === 'cinzel' ? 'selected' : '' %>>Cinzel</option>
+            <option value="lora" style="font-family:'Lora',serif" <%= nf === 'lora' ? 'selected' : '' %>>Lora</option>
+          </optgroup>
+          <optgroup label="Chữ sans hiện đại">
+            <option value="josefin" style="font-family:'Josefin Sans',sans-serif" <%= nf === 'josefin' ? 'selected' : '' %>>Josefin Sans</option>
+            <option value="quicksand" style="font-family:'Quicksand',sans-serif" <%= nf === 'quicksand' ? 'selected' : '' %>>Quicksand</option>
+            <option value="comfortaa" style="font-family:'Comfortaa',cursive" <%= nf === 'comfortaa' ? 'selected' : '' %>>Comfortaa</option>
+            <option value="montserrat" style="font-family:'Montserrat',sans-serif" <%= nf === 'montserrat' ? 'selected' : '' %>>Montserrat</option>
+            <option value="be-vietnam" style="font-family:'Be Vietnam Pro',sans-serif" <%= nf === 'be-vietnam' ? 'selected' : '' %>>Be Vietnam Pro</option>
+          </optgroup>
+        </select>
+      </label>
       <div class="form-row">
         <label>Tên cô dâu
           <input type="text" name="brideName" id="brideName" placeholder="VD: Nguyễn Thị A" value="<%= invitation ? invitation.brideName : '' %>">
@@ -121,6 +146,26 @@
       </label>
     </fieldset>
 
+    <fieldset>
+      <legend>6. Hiệu ứng vui nhộn</legend>
+      <label>Icon bay theo cuộn trang
+        <select name="flyingIcon" id="flyingIcon">
+          <option value="dove" <%= (!invitation || invitation.flyingIcon === 'dove') ? 'selected' : '' %>>Chim Bồ Câu &#128330;&#65039;</option>
+          <option value="butterfly" <%= (invitation && invitation.flyingIcon === 'butterfly') ? 'selected' : '' %>>Bươm Bướm &#129419;</option>
+          <option value="heart" <%= (invitation && invitation.flyingIcon === 'heart') ? 'selected' : '' %>>Trái Tim Bay &#128150;</option>
+          <option value="none" <%= (invitation && invitation.flyingIcon === 'none') ? 'selected' : '' %>>Không có</option>
+        </select>
+      </label>
+      <label>Linh vật cuối thiệp
+        <select name="mascot" id="mascot">
+          <option value="car" <%= (!invitation || invitation.mascot === 'car') ? 'selected' : '' %>>Xe Hoa Đón Dâu &#128663;</option>
+          <option value="bike" <%= (invitation && invitation.mascot === 'bike') ? 'selected' : '' %>>Xe Đạp Đôi &#128690;</option>
+          <option value="balloon" <%= (invitation && invitation.mascot === 'balloon') ? 'selected' : '' %>>Khinh Khí Cầu &#127880;</option>
+          <option value="none" <%= (invitation && invitation.mascot === 'none') ? 'selected' : '' %>>Không có</option>
+        </select>
+      </label>
+    </fieldset>
+
     <div class="form-actions">
       <button type="submit" class="btn btn-primary btn-large">
         <%= invitationId ? 'Lưu Thay Đổi' : 'Tạo Thiệp & Lấy Link Chia Sẻ' %>
@@ -132,21 +177,26 @@
     <p class="preview-label">Xem trước trực tiếp</p>
     <div class="phone-frame">
       <div class="phone-scroll" id="previewScroll">
-        <div class="invite-wrap theme-<%= selectedTemplate %>" id="previewWrap">
+        <div class="invite-wrap theme-<%= selectedTemplate %>" id="previewWrap" data-flyer="<%= (invitation && invitation.flyingIcon) || 'dove' %>" data-name-font="<%= nf %>">
+          <div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
+
           <section class="hero" id="pvHero" style="<%= invitation && invitation.coverPhoto ? `background-image:url('${invitation.coverPhoto}')` : '' %>">
+            <div class="particle-layer"></div>
             <div class="hero-overlay">
               <p class="pre-title">Trân Trọng Kính Mời</p>
               <h1 class="couple-names"><span id="pvBride"><%= invitation && invitation.brideName || 'Cô Dâu' %></span><em>&</em><span id="pvGroom"><%= invitation && invitation.groomName || 'Chú Rể' %></span></h1>
               <p class="wedding-date" id="pvDate"></p>
             </div>
+            <div class="scroll-cue">&#8964;</div>
           </section>
 
-          <section class="section message-section">
+          <section class="section message-section reveal">
             <div class="ornament">&#10087;</div>
             <p class="message" id="pvMessage"><%= invitation && invitation.message || 'Tình yêu là khi hai trái tim hòa chung một nhịp đập. Chúng tôi trân trọng kính mời bạn đến chung vui trong ngày trọng đại của đời mình.' %></p>
           </section>
 
-          <section class="section families-section" id="pvFamilies">
+          <div class="divider reveal" id="pvFamiliesDivider"><span class="divider-line"></span><span class="divider-icon">&#10070;</span><span class="divider-line"></span></div>
+          <section class="section families-section reveal reveal-stagger" id="pvFamilies">
             <div class="family-col">
               <h3>Nhà Trai</h3>
               <p id="pvGroomFather" class="opt-line"><%= invitation ? invitation.groomFather : '' %></p>
@@ -159,7 +209,19 @@
             </div>
           </section>
 
-          <section class="section event-section">
+          <div class="divider reveal"><span class="divider-line"></span><span class="divider-icon">&#10070;</span><span class="divider-line"></span></div>
+          <section class="section countdown-section reveal reveal-stagger">
+            <h2>Đếm Ngược Ngày Trọng Đại</h2>
+            <div id="countdown" class="countdown" data-date="<%= invitation ? invitation.eventDate : '' %>" data-time="<%= invitation ? invitation.ceremonyTime : '' %>">
+              <div class="cd-box"><span id="cd-days">--</span><small>Ngày</small></div>
+              <div class="cd-box"><span id="cd-hours">--</span><small>Giờ</small></div>
+              <div class="cd-box"><span id="cd-mins">--</span><small>Phút</small></div>
+              <div class="cd-box"><span id="cd-secs">--</span><small>Giây</small></div>
+            </div>
+          </section>
+
+          <div class="divider reveal"><span class="divider-line"></span><span class="divider-icon">&#10070;</span><span class="divider-line"></span></div>
+          <section class="section event-section reveal">
             <h2>Thời Gian &amp; Địa Điểm</h2>
             <div class="event-card">
               <p class="event-date-line" id="pvDate2"></p>
@@ -170,16 +232,20 @@
             </div>
           </section>
 
-          <section class="section gallery-section" id="pvGallerySection">
+          <div class="divider reveal" id="pvGalleryDivider"><span class="divider-line"></span><span class="divider-icon">&#10070;</span><span class="divider-line"></span></div>
+          <section class="section gallery-section reveal reveal-stagger" id="pvGallerySection">
             <h2>Album Ảnh Cưới</h2>
             <div class="gallery-grid" id="pvGallery"></div>
           </section>
 
-          <section class="section rsvp-section" id="pvRsvp">
+          <div class="divider reveal" id="pvRsvpDivider"><span class="divider-line"></span><span class="divider-icon">&#10070;</span><span class="divider-line"></span></div>
+          <section class="section rsvp-section reveal" id="pvRsvp">
             <h2>Xác Nhận Tham Dự</h2>
             <p id="pvRsvpNote" class="opt-line"></p>
             <p id="pvRsvpPhone" class="opt-line"></p>
           </section>
+
+          <div class="mascot-scene" id="pvMascotScene"></div>
 
           <footer class="invite-footer">
             <p>&#10087;</p>
@@ -194,6 +260,7 @@
 <script>
   window.__initialGallery = <%- JSON.stringify(invitation ? invitation.gallery : []) %>;
 </script>
+<script src="/js/invite.js"></script>
 <script src="/js/editor.js"></script>
 </body>
 </html>

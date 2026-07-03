@@ -1,0 +1,9 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#f8f0fa"/>
+  <circle cx="70" cy="220" r="46" fill="#f4d7e6" opacity="0.7"/>
+  <circle cx="340" cy="60" r="34" fill="#dcd0f5" opacity="0.7"/>
+  <circle cx="330" cy="240" r="18" fill="#c9e8e0" opacity="0.7"/>
+  <circle cx="50" cy="50" r="14" fill="#f4d7e6" opacity="0.6"/>
+  <text x="200" y="150" font-family="Georgia, serif" font-size="30" fill="#9b7fc7" text-anchor="middle" font-style="italic">Bride &amp; Groom</text>
+  <text x="200" y="178" font-family="Georgia, serif" font-size="12" fill="#c58fb0" text-anchor="middle" letter-spacing="3">DREAMY PASTEL</text>
+</svg>

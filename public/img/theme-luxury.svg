@@ -1,0 +1,11 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#161311"/>
+  <rect x="16" y="16" width="368" height="268" fill="none" stroke="#d4af37" stroke-width="1.5"/>
+  <circle cx="80" cy="60" r="2" fill="#d4af37"/>
+  <circle cx="320" cy="90" r="1.5" fill="#e8c766"/>
+  <circle cx="340" cy="230" r="2" fill="#d4af37"/>
+  <circle cx="60" cy="220" r="1.5" fill="#e8c766"/>
+  <text x="200" y="150" font-family="Georgia, serif" font-size="30" fill="#e9cd85" text-anchor="middle" letter-spacing="2">Bride &amp; Groom</text>
+  <text x="200" y="180" font-family="Georgia, serif" font-size="12" fill="#d4af37" text-anchor="middle" letter-spacing="4">LUXURY WEDDING</text>
+  <line x1="160" y1="195" x2="240" y2="195" stroke="#d4af37" stroke-width="1"/>
+</svg>

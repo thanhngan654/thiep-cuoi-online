@@ -1,0 +1,10 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#eaf4f7"/>
+  <path d="M0 210 Q100 180 200 210 T400 200 V300 H0 Z" fill="#bfe0ea"/>
+  <path d="M0 250 Q100 225 200 250 T400 245 V300 H0 Z" fill="#eee0c2"/>
+  <circle cx="70" cy="70" r="6" fill="#ffffff" opacity="0.8"/>
+  <circle cx="90" cy="95" r="3" fill="#ffffff" opacity="0.7"/>
+  <circle cx="330" cy="110" r="5" fill="#ffffff" opacity="0.8"/>
+  <text x="200" y="140" font-family="Georgia, serif" font-size="30" fill="#2f6690" text-anchor="middle">Bride &amp; Groom</text>
+  <text x="200" y="168" font-family="Georgia, serif" font-size="12" fill="#5b93ab" text-anchor="middle" letter-spacing="3">BEACH WEDDING</text>
+</svg>

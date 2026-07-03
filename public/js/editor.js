@@ -26,6 +26,7 @@
     setText('pvBrideMother', val('brideMother') ? 'Bà: ' + val('brideMother') : '');
     var familiesFilled = val('groomFather') || val('groomMother') || val('brideFather') || val('brideMother');
     document.getElementById('pvFamilies').style.display = familiesFilled ? '' : 'none';
+    document.getElementById('pvFamiliesDivider').style.display = familiesFilled ? '' : 'none';
 
     setText('pvReception', val('receptionTime') ? 'Giờ đón khách: ' + val('receptionTime') : '');
     setText('pvCeremony', val('ceremonyTime') ? 'Giờ làm lễ: ' + val('ceremonyTime') : '');
@@ -37,9 +38,17 @@
     setText('pvRsvpNote', rsvpNote);
     setText('pvRsvpPhone', rsvpPhone ? 'Gọi ' + rsvpPhone : '');
     document.getElementById('pvRsvp').style.display = (rsvpNote || rsvpPhone) ? '' : 'none';
+    document.getElementById('pvRsvpDivider').style.display = (rsvpNote || rsvpPhone) ? '' : 'none';
 
     var gallerySection = document.getElementById('pvGallerySection');
-    gallerySection.style.display = document.getElementById('pvGallery').children.length ? '' : 'none';
+    var hasGallery = document.getElementById('pvGallery').children.length > 0;
+    gallerySection.style.display = hasGallery ? '' : 'none';
+    document.getElementById('pvGalleryDivider').style.display = hasGallery ? '' : 'none';
+
+    var countdownEl = document.getElementById('countdown');
+    countdownEl.dataset.date = val('eventDate');
+    countdownEl.dataset.time = val('ceremonyTime') || '00:00';
+    if (window.WeddingFX) window.WeddingFX.initCountdown(document.getElementById('previewWrap'));
   }
 
   ['brideName', 'groomName', 'groomFather', 'groomMother', 'brideFather', 'brideMother',
@@ -59,6 +68,7 @@
       var t = btn.dataset.template;
       templateInput.value = t;
       previewWrap.className = 'invite-wrap theme-' + t;
+      if (window.WeddingFX) window.WeddingFX.spawnParticles(previewWrap);
     });
   });
 
@@ -111,6 +121,29 @@
         reader.onload = function (e) { addGalleryItem(e.target.result); };
         reader.readAsDataURL(file);
       });
+    });
+  }
+
+  // ---------- Flying icon + mascot ----------
+  var flyerSelect = document.getElementById('flyingIcon');
+  if (flyerSelect) {
+    flyerSelect.addEventListener('change', function () {
+      if (window.WeddingFX) window.WeddingFX.setFlyerIcon(previewWrap, flyerSelect.value);
+    });
+  }
+
+  var mascotSelect = document.getElementById('mascot');
+  var pvMascotScene = document.getElementById('pvMascotScene');
+  function updateMascot() {
+    if (window.WeddingFX && mascotSelect) window.WeddingFX.renderMascot(pvMascotScene, mascotSelect.value);
+  }
+  if (mascotSelect) mascotSelect.addEventListener('change', updateMascot);
+  updateMascot();
+
+  var nameFontSelect = document.getElementById('nameFont');
+  if (nameFontSelect) {
+    nameFontSelect.addEventListener('change', function () {
+      previewWrap.dataset.nameFont = nameFontSelect.value;
     });
   }
 

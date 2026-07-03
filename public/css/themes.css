@@ -1,8 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&family=Cormorant+Garamond:wght@500;600&family=Josefin+Sans:wght@400;600&family=Marcellus&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&family=Cormorant+Garamond:wght@500;600&family=Josefin+Sans:wght@400;600&family=Marcellus&family=Cinzel:wght@500;700&family=Dancing+Script:wght@600;700&family=Caveat:wght@600;700&family=Quicksand:wght@400;600&family=Comfortaa:wght@500;700&family=Lora:wght@500;600&family=Montserrat:wght@500;700&family=Be+Vietnam+Pro:wght@500;700&display=swap');
 
 /* ============ Floral (Hoa Hồng Lãng Mạn) ============ */
-.theme-floral { background: #fffaf8; }
-.theme-floral .couple-names { font-family: 'Great Vibes', cursive; font-size: 2.6rem; font-weight: 400; }
+.theme-floral { --accent: #c76b83; background: #fffaf8; background-image: radial-gradient(circle at 15% 8%, rgba(216,140,154,0.08) 0, transparent 40%); }
+.theme-floral .couple-names { font-family: 'Great Vibes', cursive; font-size: clamp(1.8rem, 9vw, 2.6rem); font-weight: 400; }
 .theme-floral .pre-title, .theme-floral h2, .theme-floral .ornament { font-family: 'Playfair Display', serif; }
 .theme-floral h2, .theme-floral .ornament, .theme-floral .family-col h3 { color: #c76b83; }
 .theme-floral .message { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; }
@@ -13,11 +13,13 @@
 .theme-floral .gallery-item { border: 2px solid #fbe9ee; }
 .theme-floral .btn { background: #d88c9a; border-color: #d88c9a; }
 .theme-floral .btn:hover { background: #c76b83; border-color: #c76b83; }
+.theme-floral .divider { color: #d88c9a; }
+.theme-floral .particle-layer { color: #e2a0ac; }
 
 /* ============ Minimal (Tối Giản Hiện Đại) ============ */
-.theme-minimal { background: #ffffff; }
-.theme-minimal .couple-names { font-family: 'Josefin Sans', sans-serif; font-weight: 600; letter-spacing: 3px; font-size: 1.8rem; text-transform: uppercase; }
-.theme-minimal .couple-names em { display: block; margin: 6px 0; font-size: 0.9rem; opacity: 0.6; }
+.theme-minimal { --accent: #2b2b2b; background: #ffffff; }
+.theme-minimal .couple-names { font-family: 'Josefin Sans', sans-serif; font-weight: 600; letter-spacing: 3px; font-size: clamp(1.2rem, 5.5vw, 1.7rem); text-transform: uppercase; }
+.theme-minimal .couple-names em { font-size: 0.45em; opacity: 0.5; letter-spacing: 1px; }
 .theme-minimal .pre-title, .theme-minimal h2 { font-family: 'Josefin Sans', sans-serif; letter-spacing: 4px; }
 .theme-minimal h2, .theme-minimal .family-col h3 { color: #2b2b2b; font-weight: 600; }
 .theme-minimal .ornament { display: none; }
@@ -29,12 +31,15 @@
 .theme-minimal .gallery-item { border-radius: 0; }
 .theme-minimal .btn { background: #2b2b2b; border-color: #2b2b2b; border-radius: 2px; }
 .theme-minimal .btn:hover { background: #000; border-color: #000; }
-.theme-minimal .section { border-bottom: 1px solid #eee; }
+.theme-minimal .divider { color: #2b2b2b; }
+.theme-minimal .divider-icon { display: none; }
+.theme-minimal .divider-line { max-width: none; opacity: 0.1; }
+.theme-minimal .hero { animation: none; }
 
 /* ============ Classic (Cổ Điển Sang Trọng) ============ */
-.theme-classic { background: #fffaf0; }
+.theme-classic { --accent: #7a1f1f; background: #fffaf0; }
 .theme-classic .hero-overlay { background: linear-gradient(to top, rgba(40,10,10,0.75) 10%, rgba(40,10,10,0.2) 60%, transparent 100%); }
-.theme-classic .couple-names { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 2.1rem; }
+.theme-classic .couple-names { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(1.4rem, 7vw, 2.1rem); }
 .theme-classic .pre-title, .theme-classic h2, .theme-classic .ornament { font-family: 'Cormorant Garamond', serif; }
 .theme-classic h2, .theme-classic .ornament, .theme-classic .family-col h3 { color: #7a1f1f; }
 .theme-classic .message { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; }
@@ -46,10 +51,12 @@
 .theme-classic .btn { background: #7a1f1f; border-color: #7a1f1f; }
 .theme-classic .btn:hover { background: #5e1717; border-color: #5e1717; }
 .theme-classic .invite-wrap { border-top: 6px double #c9a227; border-bottom: 6px double #c9a227; }
+.theme-classic .divider { color: #c9a227; }
+.theme-classic .particle-layer { color: #d9b13c; }
 
 /* ============ Green (Xanh Ngọc Thiên Nhiên) ============ */
-.theme-green { background: #f6faf7; }
-.theme-green .couple-names { font-family: 'Marcellus', serif; font-size: 2.1rem; }
+.theme-green { --accent: #3f6b52; background: #f6faf7; }
+.theme-green .couple-names { font-family: 'Marcellus', serif; font-size: clamp(1.4rem, 7vw, 2.1rem); }
 .theme-green .pre-title, .theme-green h2, .theme-green .ornament { font-family: 'Marcellus', serif; }
 .theme-green h2, .theme-green .ornament, .theme-green .family-col h3 { color: #3f6b52; }
 .theme-green .message { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; }
@@ -60,3 +67,92 @@
 .theme-green .gallery-item { border: 2px solid #e7f2ea; }
 .theme-green .btn { background: #3f6b52; border-color: #3f6b52; }
 .theme-green .btn:hover { background: #2f523f; border-color: #2f523f; }
+.theme-green .divider { color: #3f6b52; }
+.theme-green .particle-layer { color: #6fa382; }
+
+/* ============ Luxury (Đen Vàng Thượng Lưu) ============ */
+.theme-luxury { --accent: #c9a227; background: #141210; color: #e9e3d8; }
+.theme-luxury .hero-overlay { background: linear-gradient(to top, rgba(0,0,0,0.8) 10%, rgba(0,0,0,0.25) 60%, transparent 100%); }
+.theme-luxury .couple-names { font-family: 'Cinzel', serif; font-weight: 700; font-size: clamp(1.3rem, 6.5vw, 2rem); letter-spacing: 1px; color: #f1dfa0; }
+.theme-luxury .pre-title { font-family: 'Cinzel', serif; color: #d4af37; }
+.theme-luxury h2, .theme-luxury .ornament, .theme-luxury .family-col h3 { color: #d4af37; font-family: 'Cinzel', serif; }
+.theme-luxury .message, .theme-luxury .family-col p, .theme-luxury .event-card p, .theme-luxury .rsvp-section p { color: #cfc6b4; font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; }
+.theme-luxury .cd-box { background: #211d17; border: 1px solid #d4af37; }
+.theme-luxury .cd-box span { color: #f1dfa0; }
+.theme-luxury .cd-box small { color: #a08d5a; }
+.theme-luxury .event-card { background: #201c16; border: 1px solid #d4af37; }
+.theme-luxury .venue-name { color: #f1dfa0; }
+.theme-luxury .venue-address { color: #b7ac93; }
+.theme-luxury .gallery-item { border: 2px solid #d4af37; }
+.theme-luxury .btn { background: #d4af37; border-color: #d4af37; color: #1a1712; font-weight: 600; }
+.theme-luxury .btn:hover { background: #e9c65b; border-color: #e9c65b; }
+.theme-luxury .invite-footer { color: #a08d5a; }
+.theme-luxury .divider { color: #d4af37; }
+.theme-luxury .particle-layer { color: #e9c65b; }
+
+/* ============ Pastel (Pastel Mộng Mơ) ============ */
+.theme-pastel { --accent: #b98cc9; background: linear-gradient(180deg, #faf1fb 0%, #fdf6f2 100%); }
+.theme-pastel .couple-names { font-family: 'Dancing Script', cursive; font-size: clamp(1.8rem, 9vw, 2.6rem); font-weight: 700; color: #9b6bb0; }
+.theme-pastel .pre-title, .theme-pastel h2 { font-family: 'Quicksand', sans-serif; letter-spacing: 2px; }
+.theme-pastel h2, .theme-pastel .family-col h3 { color: #b98cc9; font-weight: 600; }
+.theme-pastel .ornament { color: #e0a0c0; }
+.theme-pastel .message { font-family: 'Quicksand', sans-serif; }
+.theme-pastel .cd-box { background: #f6e9f7; }
+.theme-pastel .cd-box span { color: #9b6bb0; }
+.theme-pastel .event-card { background: linear-gradient(135deg, #fdf0f5 0%, #f2ecfb 100%); }
+.theme-pastel .venue-name { color: #9b6bb0; }
+.theme-pastel .gallery-item { border: 2px solid #f6e9f7; border-radius: 14px; }
+.theme-pastel .btn { background: #cf9bd6; border-color: #cf9bd6; border-radius: 30px; }
+.theme-pastel .btn:hover { background: #b97cc4; border-color: #b97cc4; }
+.theme-pastel .divider { color: #cf9bd6; }
+.theme-pastel .particle-layer { color: #d9a8d0; }
+
+/* ============ Rustic (Mộc Mạc Vintage) ============ */
+.theme-rustic { --accent: #8b5e3c; background: #f7f0e3; }
+.theme-rustic .hero-overlay { background: linear-gradient(to top, rgba(50,32,16,0.72) 10%, rgba(50,32,16,0.18) 60%, transparent 100%); }
+.theme-rustic .couple-names { font-family: 'Caveat', cursive; font-size: clamp(2rem, 10vw, 3rem); font-weight: 700; }
+.theme-rustic .pre-title, .theme-rustic h2 { font-family: 'Josefin Sans', sans-serif; letter-spacing: 3px; }
+.theme-rustic h2, .theme-rustic .family-col h3 { color: #8b5e3c; }
+.theme-rustic .ornament { color: #a97c4f; }
+.theme-rustic .message { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; }
+.theme-rustic .cd-box { background: #efe3cd; border: 1px solid #c9a97a; }
+.theme-rustic .cd-box span { color: #8b5e3c; }
+.theme-rustic .event-card { background: #efe3cd; border: 1px dashed #c9a97a; }
+.theme-rustic .venue-name { color: #8b5e3c; }
+.theme-rustic .gallery-item { border: 2px solid #c9a97a; }
+.theme-rustic .btn { background: #8b5e3c; border-color: #8b5e3c; }
+.theme-rustic .btn:hover { background: #6f4b2f; border-color: #6f4b2f; }
+.theme-rustic .divider { color: #a97c4f; }
+.theme-rustic .particle-layer { color: #e0b876; }
+
+/* ============ Ocean (Biển Xanh Lãng Mạn) ============ */
+.theme-ocean { --accent: #2f6690; background: linear-gradient(180deg, #eaf4f7 0%, #fdfaf3 100%); }
+.theme-ocean .couple-names { font-family: 'Comfortaa', cursive; font-size: clamp(1.2rem, 5.5vw, 1.7rem); font-weight: 700; color: #2f6690; }
+.theme-ocean .pre-title, .theme-ocean h2 { font-family: 'Quicksand', sans-serif; letter-spacing: 2px; }
+.theme-ocean h2, .theme-ocean .family-col h3 { color: #2f6690; font-weight: 600; }
+.theme-ocean .ornament { color: #5b93ab; }
+.theme-ocean .message { font-family: 'Quicksand', sans-serif; }
+.theme-ocean .cd-box { background: #e2f0f5; }
+.theme-ocean .cd-box span { color: #2f6690; }
+.theme-ocean .event-card { background: linear-gradient(135deg, #eaf6f8 0%, #fdf6e8 100%); }
+.theme-ocean .venue-name { color: #2f6690; }
+.theme-ocean .gallery-item { border: 2px solid #cfe6ee; border-radius: 12px; }
+.theme-ocean .btn { background: #4990b5; border-color: #4990b5; border-radius: 24px; }
+.theme-ocean .btn:hover { background: #35748f; border-color: #35748f; }
+.theme-ocean .divider { color: #4990b5; }
+.theme-ocean .particle-layer { color: #7fb7cf; }
+
+/* ============ Couple-name font override (independent of template) ============ */
+[data-name-font="great-vibes"] .couple-names { font-family: 'Great Vibes', cursive !important; }
+[data-name-font="dancing-script"] .couple-names { font-family: 'Dancing Script', cursive !important; }
+[data-name-font="caveat"] .couple-names { font-family: 'Caveat', cursive !important; }
+[data-name-font="playfair"] .couple-names { font-family: 'Playfair Display', serif !important; }
+[data-name-font="cormorant"] .couple-names { font-family: 'Cormorant Garamond', serif !important; }
+[data-name-font="marcellus"] .couple-names { font-family: 'Marcellus', serif !important; }
+[data-name-font="cinzel"] .couple-names { font-family: 'Cinzel', serif !important; }
+[data-name-font="lora"] .couple-names { font-family: 'Lora', serif !important; }
+[data-name-font="josefin"] .couple-names { font-family: 'Josefin Sans', sans-serif !important; }
+[data-name-font="quicksand"] .couple-names { font-family: 'Quicksand', sans-serif !important; }
+[data-name-font="comfortaa"] .couple-names { font-family: 'Comfortaa', cursive !important; }
+[data-name-font="montserrat"] .couple-names { font-family: 'Montserrat', sans-serif !important; }
+[data-name-font="be-vietnam"] .couple-names { font-family: 'Be Vietnam Pro', sans-serif !important; }
