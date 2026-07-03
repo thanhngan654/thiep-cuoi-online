@@ -14,6 +14,7 @@ const { getInvitation, saveInvitation, deleteInvitation, readDB } = require('./s
 const templates = require('./src/templates');
 
 const app = express();
+app.set('trust proxy', 1); // behind Render's proxy — needed so req.protocol reports https correctly
 const PORT = process.env.PORT || 3000;
 // When STORAGE_DIR is set (e.g. a mounted persistent disk in production), uploads
 // live there so they survive redeploys. Locally it defaults to public/uploads,
