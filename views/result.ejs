@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thiệp cưới đã sẵn sàng &mdash; Chia sẻ</title>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="site-header slim">
+  <div class="container"><a href="/" class="site-logo-small">&#128142; Thiệp Cưới Online</a></div>
+</header>
+
+<main class="container narrow">
+  <div class="result-card">
+    <h1>&#127881; Thiệp cưới của bạn đã sẵn sàng!</h1>
+    <p class="muted">Gửi link hoặc mã QR bên dưới cho khách mời để họ xem hình cưới và thông tin tiệc.</p>
+
+    <div class="qr-box">
+      <img src="<%= qrDataUrl %>" alt="Mã QR thiệp cưới" class="qr-img">
+      <a href="/api/invitations/<%= id %>/qr.png" download="ma-qr-thiep-cuoi.png" class="btn btn-outline">Tải mã QR</a>
+    </div>
+
+    <div class="link-box">
+      <input type="text" id="shareUrl" value="<%= shareUrl %>" readonly>
+      <button type="button" class="btn" onclick="copyLink()">Sao chép link</button>
+    </div>
+    <p id="copyMsg" class="copy-msg"></p>
+
+    <div class="result-actions">
+      <a href="<%= shareUrl %>" target="_blank" class="btn btn-primary">Xem thiệp</a>
+      <a href="/sua/<%= id %>" class="btn btn-outline">Chỉnh sửa thiệp</a>
+      <a href="/tao-thiep" class="btn btn-outline">Tạo thiệp khác</a>
+    </div>
+  </div>
+</main>
+
+<script>
+function copyLink() {
+  const input = document.getElementById('shareUrl');
+  input.select();
+  input.setSelectionRange(0, 99999);
+  navigator.clipboard.writeText(input.value).then(() => {
+    document.getElementById('copyMsg').textContent = 'Đã sao chép link vào clipboard!';
+  }).catch(() => {
+    document.execCommand('copy');
+    document.getElementById('copyMsg').textContent = 'Đã sao chép link vào clipboard!';
+  });
+}
+</script>
+</body>
+</html>

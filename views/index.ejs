@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thiệp Cưới Online - Tạo &amp; Chia Sẻ Thiệp Mời</title>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <h1 class="site-logo">&#128142; Thiệp Cưới Online</h1>
+    <p class="site-tagline">Tạo thiệp mời cưới đẹp trong vài phút, chia sẻ qua link hoặc mã QR để khách mời xem hình cưới và thông tin tiệc.</p>
+  </div>
+</header>
+
+<main class="container">
+  <section class="steps-strip">
+    <div class="step"><span>1</span>Chọn mẫu thiệp</div>
+    <div class="step"><span>2</span>Điền thông tin &amp; tải ảnh</div>
+    <div class="step"><span>3</span>Lấy link &amp; mã QR để chia sẻ</div>
+  </section>
+
+  <h2 class="section-title">Chọn Mẫu Thiệp</h2>
+  <div class="template-grid">
+    <% templates.forEach(t => { %>
+      <a class="template-card" href="/tao-thiep?template=<%= t.id %>">
+        <div class="template-thumb"><img src="<%= t.thumb %>" alt="<%= t.name %>"></div>
+        <div class="template-info">
+          <h3><%= t.name %></h3>
+          <p><%= t.desc %></p>
+          <span class="btn btn-small">Dùng mẫu này</span>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>Thiệp Cưới Online &mdash; Tạo thiệp, chia sẻ link &amp; mã QR cho khách mời.</p>
+</footer>
+</body>
+</html>

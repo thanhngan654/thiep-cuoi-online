@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= invitation ? 'Chỉnh sửa thiệp cưới' : 'Tạo thiệp cưới' %></title>
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/themes.css">
+</head>
+<body class="editor-page">
+<header class="site-header slim">
+  <div class="container"><a href="/" class="site-logo-small">&#128142; Thiệp Cưới Online</a></div>
+</header>
+
+<main class="editor-layout">
+  <form class="editor-form" id="editorForm"
+        action="<%= invitationId ? `/api/invitations/${invitationId}/update` : '/api/invitations' %>"
+        method="POST" enctype="multipart/form-data">
+
+    <h1><%= invitationId ? 'Chỉnh Sửa Thiệp Cưới' : 'Tạo Thiệp Cưới Mới' %></h1>
+
+    <fieldset>
+      <legend>1. Chọn mẫu thiệp</legend>
+      <input type="hidden" name="template" id="templateInput" value="<%= selectedTemplate %>">
+      <div class="template-pills">
+        <% templates.forEach(t => { %>
+          <button type="button" class="template-pill <%= t.id === selectedTemplate ? 'active' : '' %>" data-template="<%= t.id %>">
+            <%= t.name %>
+          </button>
+        <% }) %>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Thông tin cô dâu &amp; chú rể</legend>
+      <div class="form-row">
+        <label>Tên cô dâu
+          <input type="text" name="brideName" id="brideName" placeholder="VD: Nguyễn Thị A" value="<%= invitation ? invitation.brideName : '' %>">
+        </label>
+        <label>Tên chú rể
+          <input type="text" name="groomName" id="groomName" placeholder="VD: Trần Văn B" value="<%= invitation ? invitation.groomName : '' %>">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Bố chú rể
+          <input type="text" name="groomFather" id="groomFather" value="<%= invitation ? invitation.groomFather : '' %>">
+        </label>
+        <label>Mẹ chú rể
+          <input type="text" name="groomMother" id="groomMother" value="<%= invitation ? invitation.groomMother : '' %>">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Bố cô dâu
+          <input type="text" name="brideFather" id="brideFather" value="<%= invitation ? invitation.brideFather : '' %>">
+        </label>
+        <label>Mẹ cô dâu
+          <input type="text" name="brideMother" id="brideMother" value="<%= invitation ? invitation.brideMother : '' %>">
+        </label>
+      </div>
+      <label>Lời ngỏ / lời mời
+        <textarea name="message" id="message" rows="3" placeholder="Lời mời gửi đến khách..."><%= invitation ? invitation.message : '' %></textarea>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Thời gian &amp; địa điểm</legend>
+      <div class="form-row">
+        <label>Ngày cưới
+          <input type="date" name="eventDate" id="eventDate" value="<%= invitation && invitation.eventDate ? invitation.eventDate.substring(0,10) : '' %>">
+        </label>
+        <label>Giờ đón khách
+          <input type="time" name="receptionTime" id="receptionTime" value="<%= invitation ? invitation.receptionTime : '' %>">
+        </label>
+        <label>Giờ làm lễ
+          <input type="time" name="ceremonyTime" id="ceremonyTime" value="<%= invitation ? invitation.ceremonyTime : '' %>">
+        </label>
+      </div>
+      <label>Tên địa điểm (nhà hàng / trung tâm tiệc cưới)
+        <input type="text" name="venueName" id="venueName" placeholder="VD: Trung Tâm Tiệc Cưới Hoa Sen" value="<%= invitation ? invitation.venueName : '' %>">
+      </label>
+      <label>Địa chỉ chi tiết
+        <input type="text" name="venueAddress" id="venueAddress" placeholder="Số nhà, đường, quận/huyện, tỉnh/thành" value="<%= invitation ? invitation.venueAddress : '' %>">
+      </label>
+      <label>Link Google Maps (tuỳ chọn)
+        <input type="url" name="mapUrl" id="mapUrl" placeholder="https://maps.google.com/..." value="<%= invitation ? invitation.mapUrl : '' %>">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Ảnh cưới</legend>
+      <label>Ảnh bìa (hiển thị đầu thiệp)
+        <input type="file" name="coverPhoto" id="coverPhoto" accept="image/*">
+      </label>
+      <label>Album ảnh cưới (chọn nhiều ảnh)
+        <input type="file" name="gallery" id="galleryInput" accept="image/*" multiple>
+      </label>
+      <% if (invitation && invitation.gallery && invitation.gallery.length) { %>
+      <div class="existing-gallery">
+        <p class="muted">Ảnh hiện có (bỏ chọn để xoá khỏi album):</p>
+        <div class="existing-gallery-grid">
+          <% invitation.gallery.forEach((photo, i) => { %>
+            <label class="existing-photo">
+              <img src="<%= photo %>" alt="">
+              <input type="checkbox" name="keepGallery" value="<%= photo %>" checked>
+            </label>
+          <% }) %>
+        </div>
+      </div>
+      <% } %>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. Xác nhận tham dự (RSVP) &mdash; tuỳ chọn</legend>
+      <div class="form-row">
+        <label>Số điện thoại liên hệ
+          <input type="tel" name="rsvpPhone" id="rsvpPhone" placeholder="09xxxxxxxx" value="<%= invitation ? invitation.rsvpPhone : '' %>">
+        </label>
+      </div>
+      <label>Ghi chú RSVP
+        <input type="text" name="rsvpNote" id="rsvpNote" placeholder="VD: Vui lòng xác nhận trước ngày ..." value="<%= invitation ? invitation.rsvpNote : '' %>">
+      </label>
+    </fieldset>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-large">
+        <%= invitationId ? 'Lưu Thay Đổi' : 'Tạo Thiệp & Lấy Link Chia Sẻ' %>
+      </button>
+    </div>
+  </form>
+
+  <aside class="preview-pane">
+    <p class="preview-label">Xem trước trực tiếp</p>
+    <div class="phone-frame">
+      <div class="phone-scroll" id="previewScroll">
+        <div class="invite-wrap theme-<%= selectedTemplate %>" id="previewWrap">
+          <section class="hero" id="pvHero" style="<%= invitation && invitation.coverPhoto ? `background-image:url('${invitation.coverPhoto}')` : '' %>">
+            <div class="hero-overlay">
+              <p class="pre-title">Trân Trọng Kính Mời</p>
+              <h1 class="couple-names"><span id="pvBride"><%= invitation && invitation.brideName || 'Cô Dâu' %></span><em>&</em><span id="pvGroom"><%= invitation && invitation.groomName || 'Chú Rể' %></span></h1>
+              <p class="wedding-date" id="pvDate"></p>
+            </div>
+          </section>
+
+          <section class="section message-section">
+            <div class="ornament">&#10087;</div>
+            <p class="message" id="pvMessage"><%= invitation && invitation.message || 'Tình yêu là khi hai trái tim hòa chung một nhịp đập. Chúng tôi trân trọng kính mời bạn đến chung vui trong ngày trọng đại của đời mình.' %></p>
+          </section>
+
+          <section class="section families-section" id="pvFamilies">
+            <div class="family-col">
+              <h3>Nhà Trai</h3>
+              <p id="pvGroomFather" class="opt-line"><%= invitation ? invitation.groomFather : '' %></p>
+              <p id="pvGroomMother" class="opt-line"><%= invitation ? invitation.groomMother : '' %></p>
+            </div>
+            <div class="family-col">
+              <h3>Nhà Gái</h3>
+              <p id="pvBrideFather" class="opt-line"><%= invitation ? invitation.brideFather : '' %></p>
+              <p id="pvBrideMother" class="opt-line"><%= invitation ? invitation.brideMother : '' %></p>
+            </div>
+          </section>
+
+          <section class="section event-section">
+            <h2>Thời Gian &amp; Địa Điểm</h2>
+            <div class="event-card">
+              <p class="event-date-line" id="pvDate2"></p>
+              <p id="pvReception" class="opt-line"></p>
+              <p id="pvCeremony" class="opt-line"></p>
+              <p class="venue-name" id="pvVenueName"></p>
+              <p class="venue-address" id="pvVenueAddress"></p>
+            </div>
+          </section>
+
+          <section class="section gallery-section" id="pvGallerySection">
+            <h2>Album Ảnh Cưới</h2>
+            <div class="gallery-grid" id="pvGallery"></div>
+          </section>
+
+          <section class="section rsvp-section" id="pvRsvp">
+            <h2>Xác Nhận Tham Dự</h2>
+            <p id="pvRsvpNote" class="opt-line"></p>
+            <p id="pvRsvpPhone" class="opt-line"></p>
+          </section>
+
+          <footer class="invite-footer">
+            <p>&#10087;</p>
+            <p>Sự hiện diện của bạn là niềm vinh hạnh cho gia đình chúng tôi</p>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script>
+  window.__initialGallery = <%- JSON.stringify(invitation ? invitation.gallery : []) %>;
+</script>
+<script src="/js/editor.js"></script>
+</body>
+</html>

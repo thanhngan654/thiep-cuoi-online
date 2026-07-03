@@ -1,0 +1,10 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#fdf1f3"/>
+  <circle cx="60" cy="50" r="40" fill="#f3c8d1" opacity="0.6"/>
+  <circle cx="350" cy="250" r="55" fill="#f3c8d1" opacity="0.5"/>
+  <circle cx="330" cy="40" r="20" fill="#d88c9a" opacity="0.5"/>
+  <text x="200" y="140" font-family="Georgia, serif" font-size="34" fill="#c76b83" text-anchor="middle" font-style="italic">Bride &amp; Groom</text>
+  <line x1="140" y1="165" x2="260" y2="165" stroke="#c76b83" stroke-width="1.5"/>
+  <text x="200" y="195" font-family="Georgia, serif" font-size="14" fill="#a5586e" text-anchor="middle" letter-spacing="2">SAVE THE DATE</text>
+  <path d="M180 220 q20 -25 40 0 q20 -25 40 0 q0 25 -40 40 q-40 -15 -40 -40 z" fill="#e2a0ac"/>
+</svg>

@@ -1,0 +1,90 @@
+<%
+function fmtDate(d) {
+  if (!d) return '';
+  const dt = new Date(d);
+  if (isNaN(dt)) return d;
+  const days = ['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+  return `${days[dt.getDay()]}, ngày ${String(dt.getDate()).padStart(2,'0')} tháng ${String(dt.getMonth()+1).padStart(2,'0')} năm ${dt.getFullYear()}`;
+}
+const inv = invitation;
+%>
+<div class="invite-wrap theme-<%= inv.template %>">
+  <section class="hero" style="<%= inv.coverPhoto ? `background-image:url('${inv.coverPhoto}')` : '' %>">
+    <div class="hero-overlay">
+      <p class="pre-title">Trân Trọng Kính Mời</p>
+      <h1 class="couple-names"><span><%= inv.brideName || 'Cô Dâu' %></span><em>&</em><span><%= inv.groomName || 'Chú Rể' %></span></h1>
+      <p class="wedding-date"><%= fmtDate(inv.eventDate) %></p>
+    </div>
+  </section>
+
+  <section class="section message-section">
+    <div class="ornament">&#10087;</div>
+    <p class="message"><%= inv.message || 'Tình yêu là khi hai trái tim hòa chung một nhịp đập. Chúng tôi trân trọng kính mời bạn đến chung vui trong ngày trọng đại của đời mình.' %></p>
+  </section>
+
+  <% if (inv.groomFather || inv.groomMother || inv.brideFather || inv.brideMother) { %>
+  <section class="section families-section">
+    <div class="family-col">
+      <h3>Nhà Trai</h3>
+      <% if (inv.groomFather) { %><p>Ông: <%= inv.groomFather %></p><% } %>
+      <% if (inv.groomMother) { %><p>Bà: <%= inv.groomMother %></p><% } %>
+    </div>
+    <div class="family-col">
+      <h3>Nhà Gái</h3>
+      <% if (inv.brideFather) { %><p>Ông: <%= inv.brideFather %></p><% } %>
+      <% if (inv.brideMother) { %><p>Bà: <%= inv.brideMother %></p><% } %>
+    </div>
+  </section>
+  <% } %>
+
+  <section class="section countdown-section">
+    <h2>Đếm Ngược Ngày Trọng Đại</h2>
+    <div id="countdown" class="countdown" data-date="<%= inv.eventDate %>" data-time="<%= inv.ceremonyTime || '00:00' %>">
+      <div class="cd-box"><span id="cd-days">--</span><small>Ngày</small></div>
+      <div class="cd-box"><span id="cd-hours">--</span><small>Giờ</small></div>
+      <div class="cd-box"><span id="cd-mins">--</span><small>Phút</small></div>
+      <div class="cd-box"><span id="cd-secs">--</span><small>Giây</small></div>
+    </div>
+  </section>
+
+  <section class="section event-section">
+    <h2>Thời Gian &amp; Địa Điểm</h2>
+    <div class="event-card">
+      <p class="event-date-line"><%= fmtDate(inv.eventDate) %></p>
+      <% if (inv.receptionTime) { %><p>Giờ đón khách: <strong><%= inv.receptionTime %></strong></p><% } %>
+      <% if (inv.ceremonyTime) { %><p>Giờ làm lễ: <strong><%= inv.ceremonyTime %></strong></p><% } %>
+      <% if (inv.venueName) { %><p class="venue-name"><%= inv.venueName %></p><% } %>
+      <% if (inv.venueAddress) { %><p class="venue-address"><%= inv.venueAddress %></p><% } %>
+      <% if (inv.mapUrl) { %><a href="<%= inv.mapUrl %>" target="_blank" rel="noopener" class="btn">Xem Bản Đồ</a><% } %>
+    </div>
+  </section>
+
+  <% if (inv.gallery && inv.gallery.length) { %>
+  <section class="section gallery-section">
+    <h2>Album Ảnh Cưới</h2>
+    <div class="gallery-grid">
+      <% inv.gallery.forEach(photo => { %>
+        <div class="gallery-item"><img src="<%= photo %>" alt="Ảnh cưới" loading="lazy"></div>
+      <% }) %>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (inv.rsvpPhone || inv.rsvpNote) { %>
+  <section class="section rsvp-section">
+    <h2>Xác Nhận Tham Dự</h2>
+    <% if (inv.rsvpNote) { %><p><%= inv.rsvpNote %></p><% } %>
+    <% if (inv.rsvpPhone) { %><a href="tel:<%= inv.rsvpPhone %>" class="btn">Gọi <%= inv.rsvpPhone %></a><% } %>
+  </section>
+  <% } %>
+
+  <footer class="invite-footer">
+    <p>&#10087;</p>
+    <p>Sự hiện diện của bạn là niềm vinh hạnh cho gia đình chúng tôi</p>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightbox-close">&times;</span>
+  <img id="lightbox-img" src="" alt="">
+</div>

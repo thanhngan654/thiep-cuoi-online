@@ -1,0 +1,8 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#f6faf7"/>
+  <path d="M0 260 Q100 220 200 255 T400 240 V300 H0 Z" fill="#cfe6d7"/>
+  <path d="M40 60 q10 -20 20 0 q10 -20 20 0" fill="none" stroke="#3f6b52" stroke-width="2"/>
+  <path d="M320 230 q10 -20 20 0 q10 -20 20 0" fill="none" stroke="#3f6b52" stroke-width="2"/>
+  <text x="200" y="140" font-family="Georgia, serif" font-size="30" fill="#3f6b52" text-anchor="middle">Bride &amp; Groom</text>
+  <text x="200" y="168" font-family="Georgia, serif" font-size="13" fill="#5f8d72" text-anchor="middle" letter-spacing="3">GARDEN WEDDING</text>
+</svg>

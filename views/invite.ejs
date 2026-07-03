@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= invitation.brideName || 'Cô Dâu' %> &amp; <%= invitation.groomName || 'Chú Rể' %> - Thiệp Mời</title>
+<meta name="description" content="Thiệp mời cưới của <%= invitation.brideName %> &amp; <%= invitation.groomName %>">
+<% if (invitation.coverPhoto) { %><meta property="og:image" content="<%= invitation.coverPhoto %>"><% } %>
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/themes.css">
+</head>
+<body>
+<%- include('partials/invite-content', { invitation, id }) %>
+<script src="/js/invite.js"></script>
+</body>
+</html>

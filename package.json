@@ -1,0 +1,20 @@
+{
+  "name": "thiep-cuoi-online",
+  "version": "1.0.0",
+  "description": "Tạo thiệp cưới online, chia sẻ qua link và mã QR",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ejs": "^3.1.10",
+    "multer": "^2.0.0",
+    "qrcode": "^1.5.3",
+    "nanoid": "^3.3.7"
+  }
+}

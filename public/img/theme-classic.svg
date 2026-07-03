@@ -1,0 +1,8 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#fffaf0"/>
+  <rect x="14" y="14" width="372" height="272" fill="none" stroke="#c9a227" stroke-width="4"/>
+  <rect x="22" y="22" width="356" height="256" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+  <text x="200" y="150" font-family="Georgia, serif" font-weight="bold" font-size="30" fill="#7a1f1f" text-anchor="middle">Bride &amp; Groom</text>
+  <text x="200" y="180" font-family="Georgia, serif" font-size="13" fill="#c9a227" text-anchor="middle" letter-spacing="3">TRÂN TRỌNG KÍNH MỜI</text>
+  <circle cx="200" cy="90" r="14" fill="none" stroke="#c9a227" stroke-width="2"/>
+</svg>

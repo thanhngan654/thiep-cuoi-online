@@ -1,0 +1,24 @@
+# Render Blueprint — cho phép bấm "New +" -> "Blueprint" trên Render.com,
+# trỏ vào repo GitHub này để Render tự tạo Web Service theo cấu hình dưới đây.
+#
+# Gói "free" bên dưới KHÔNG có ổ đĩa bền vững (Persistent Disk) — ảnh cưới sẽ
+# mất mỗi khi redeploy. Nếu muốn ảnh không bao giờ mất, đổi "plan: free" thành
+# "plan: starter" và bỏ comment phần "disk:" bên dưới (Starter ~7 USD/tháng).
+services:
+  - type: web
+    name: thiep-cuoi-online
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 18.20.5
+      # Bỏ comment 2 dòng dưới + phần "disk:" nếu dùng plan có Persistent Disk
+      # - key: STORAGE_DIR
+      #   value: /var/data
+    # disk:
+    #   name: thiep-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
