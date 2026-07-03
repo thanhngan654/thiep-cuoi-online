@@ -7,10 +7,14 @@
 <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
+<%- include('partials/nav') %>
 <header class="site-header">
   <div class="container">
     <h1 class="site-logo">&#128142; Thiệp Cưới Online</h1>
     <p class="site-tagline">Tạo thiệp mời cưới đẹp trong vài phút, chia sẻ qua link hoặc mã QR để khách mời xem hình cưới và thông tin tiệc.</p>
+    <% if (typeof user === 'undefined' || !user) { %>
+      <p class="muted" style="margin-top:10px;">Đăng nhập bằng Google ở góc trên để bắt đầu tạo thiệp và lưu lại lịch sử của bạn.</p>
+    <% } %>
   </div>
 </header>
 

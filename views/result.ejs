@@ -7,9 +7,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-<header class="site-header slim">
-  <div class="container"><a href="/" class="site-logo-small">&#128142; Thiệp Cưới Online</a></div>
-</header>
+<%- include('partials/nav') %>
 
 <main class="container narrow">
   <div class="result-card">
@@ -30,7 +28,7 @@
     <div class="result-actions">
       <a href="<%= shareUrl %>" target="_blank" class="btn btn-primary">Xem thiệp</a>
       <a href="/sua/<%= id %>" class="btn btn-outline">Chỉnh sửa thiệp</a>
-      <a href="/tao-thiep" class="btn btn-outline">Tạo thiệp khác</a>
+      <a href="/cua-toi" class="btn btn-outline">Thiệp của tôi</a>
     </div>
   </div>
 </main>

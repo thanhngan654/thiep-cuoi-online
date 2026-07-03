@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= isAdminView ? 'Quản Trị — Tất Cả Thiệp' : 'Thiệp Của Tôi' %></title>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<%- include('partials/nav') %>
+
+<main class="container">
+  <div class="dashboard-header">
+    <h1><%= isAdminView ? 'Quản Trị — Tất Cả Thiệp' : 'Thiệp Của Tôi' %></h1>
+    <a href="/tao-thiep" class="btn btn-primary">+ Tạo Thiệp Mới</a>
+  </div>
+
+  <% if (!invitations.length) { %>
+    <p class="muted">Chưa có thiệp nào<%= isAdminView ? ' trong hệ thống' : '' %>.</p>
+  <% } else { %>
+  <div class="dash-grid">
+    <% invitations.forEach(inv => { %>
+      <div class="dash-card">
+        <div class="dash-thumb" style="<%= inv.coverPhoto ? `background-image:url('${inv.coverPhoto}')` : '' %>"></div>
+        <div class="dash-info">
+          <h3><%= inv.brideName || 'Cô dâu' %> &amp; <%= inv.groomName || 'Chú rể' %></h3>
+          <p class="muted">Mẫu: <%= inv.template %> &middot; Cập nhật <%= new Date(inv.updatedAt).toLocaleDateString('vi-VN') %></p>
+          <% if (isAdminView) { %><p class="muted">Chủ sở hữu: <%= inv.ownerEmail || 'Không rõ' %></p><% } %>
+          <div class="dash-actions">
+            <a href="/thiep/<%= inv.id %>" target="_blank" class="btn btn-small btn-outline">Xem</a>
+            <a href="/sua/<%= inv.id %>" class="btn btn-small btn-outline">Sửa</a>
+            <a href="/ket-qua/<%= inv.id %>" class="btn btn-small btn-outline">Link/QR</a>
+            <form method="POST" action="/api/invitations/<%= inv.id %>/delete" onsubmit="return confirm('Xoá thiệp này? Không thể hoàn tác.')" style="display:inline">
+              <button type="submit" class="btn btn-small btn-outline">Xoá</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+  <% } %>
+</main>
+</body>
+</html>

@@ -33,11 +33,29 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Site header/footer ---------- */
 .site-header { background: #fff; padding: 40px 0 30px; border-bottom: 1px solid #eee; text-align: center; }
-.site-header.slim { padding: 16px 0; text-align: left; }
+.site-header.slim { padding: 12px 0; text-align: left; }
 .site-logo { font-size: 1.8rem; margin: 0 0 10px; color: #b8875f; }
 .site-logo-small { font-size: 1.2rem; font-weight: bold; color: #b8875f; }
 .site-tagline { max-width: 560px; margin: 0 auto; color: #777; }
 .site-footer { text-align: center; padding: 30px 0; color: #999; font-size: 0.85rem; }
+
+/* ---------- Nav / auth ---------- */
+.nav-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.nav-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.nav-link { font-size: 0.9rem; color: #555; }
+.nav-link:hover { color: #b8875f; }
+.nav-user { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: #555; }
+.nav-avatar { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+
+/* ---------- Dashboard ---------- */
+.dashboard-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 30px 0 24px; }
+.dashboard-header h1 { margin: 0; font-size: 1.5rem; }
+.dash-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; padding-bottom: 60px; }
+.dash-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 14px rgba(0,0,0,0.06); }
+.dash-thumb { height: 140px; background: #eee2da linear-gradient(135deg, #f0e9e3, #e7dcd2); background-size: cover; background-position: center; }
+.dash-info { padding: 16px 18px 18px; }
+.dash-info h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.dash-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
 /* ---------- Home / template gallery ---------- */
 .steps-strip { display: flex; justify-content: center; gap: 30px; margin: 30px 0 40px; flex-wrap: wrap; }
